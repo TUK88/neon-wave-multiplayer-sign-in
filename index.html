@@ -1,0 +1,905 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#070a1b">
+  <title>NEON WAVE — Levels, Bot Race, Time Trial & Multiplayer</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#070a1b;--panel:#10162b;--line:#273052;--cyan:#5df7ff;--pink:#ff4fbd;--text:#f5f7ff;--muted:#9ba7c9}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% -20%,#20204c 0%,#0a0e22 48%,#050711 100%);color:var(--text);font-family:Inter,system-ui,sans-serif}
+body{padding:18px}.shell{width:min(1100px,100%);margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{color:var(--cyan);font-size:28px;text-shadow:0 0 16px var(--cyan)}.brand b{font:800 18px Orbitron,sans-serif;letter-spacing:2px;display:block}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:4px}.pill{border:1px solid var(--line);border-radius:99px;padding:9px 12px;font-size:10px;letter-spacing:1.3px;color:#c8d4f7}.auth-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;overflow-y:auto;background:rgba(4,7,20,.94);backdrop-filter:blur(18px)}.auth-card{width:min(470px,100%);padding:28px;border:1px solid #34416e;border-radius:24px;background:linear-gradient(145deg,#151d3b,#090e22);box-shadow:0 24px 90px #0009}.auth-card h1{font:800 25px Orbitron,sans-serif;margin:8px 0}.auth-card p{color:var(--muted);font-size:13px;line-height:1.5}.auth-card input{width:100%;padding:13px;border-radius:12px;border:1px solid #35416c;background:#080d20;color:white;margin:6px 0 10px}.auth-card button{width:100%;margin:6px 0}.auth-divider{text-align:center;color:var(--muted);font-size:11px;margin:10px}.auth-hidden{display:none!important}.auth-message{min-height:22px;color:#8eeaff;font-size:12px}.auth-link{background:none;border:0;color:#8eeaff;text-decoration:underline;cursor:pointer}.live-dot{display:inline-block;width:7px;height:7px;background:#55ffb0;border-radius:50%;margin-right:7px;box-shadow:0 0 10px #55ffb0}
+.panel{background:linear-gradient(145deg,rgba(20,27,53,.96),rgba(9,14,32,.96));border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 70px #0005;padding:clamp(18px,4vw,38px);overflow:hidden}.home-panel{display:grid;grid-template-columns:1.05fr .95fr;gap:35px;min-height:480px;align-items:center}.eyebrow{font-size:10px;font-weight:800;letter-spacing:3px;color:var(--cyan);margin:0 0 12px}.hero-copy h1{font:800 clamp(38px,6vw,68px)/1.08 Orbitron,sans-serif;letter-spacing:-2px;margin:0 0 18px}.hero-copy h1 span{color:var(--pink);text-shadow:0 0 22px #ff4fbd55}.muted{color:var(--muted);line-height:1.7;max-width:420px;font-size:14px}.form-grid{background:#090e20aa;border:1px solid #293354;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}.form-grid label,.room-code-card span,.hud-label{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700}input{width:100%;background:#070b19;border:1px solid #2c385e;border-radius:10px;padding:14px;color:white;font:600 14px Inter;outline:none;min-width:0}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #5df7ff16}.button-row,.join-row{display:flex;gap:10px}.form-grid>.button-row{flex-wrap:wrap}.form-grid>.button-row button{flex:1 1 42%}.join-row{margin-top:2px}button{font:700 11px Inter,sans-serif;letter-spacing:1px;border-radius:10px;padding:14px 16px;cursor:pointer;transition:transform .15s,filter .15s;border:1px solid transparent}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:active{transform:translateY(1px)}.primary{color:#07111d;background:linear-gradient(100deg,var(--cyan),#9affee);box-shadow:0 7px 22px #5df7ff22;flex:1}.secondary{color:#e5eaff;background:#171f3a;border-color:#334064;flex:1}.compact{padding:9px 12px;flex:0 0 auto}.redeem-row{display:flex;gap:10px}.redeem-row input{flex:1;min-width:0}.redeem-message{font-size:11px;line-height:1.5;color:var(--cyan);min-height:16px;margin:0}.small-note{font-size:11px;color:#8290b5;line-height:1.55;margin:4px 0 0}.hidden{display:none!important}.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.section-heading h2{font:700 clamp(24px,4vw,36px) Orbitron,sans-serif;margin:0}.icon-button{background:#1a2240;color:white;padding:10px 13px}.room-code-card{display:flex;align-items:center;gap:14px;background:#080d20;border:1px solid #283253;border-radius:13px;padding:16px;margin-bottom:20px}.room-code-card span{margin-right:auto}.room-code-card strong{font:700 19px Orbitron,sans-serif;letter-spacing:2px;color:var(--cyan)}.lobby-status{display:flex;align-items:center;color:#aab6d7;font-size:12px;margin:10px 0 14px}.lobby-status b{margin-left:auto;color:white}.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:20px}.roster-slot{border:1px solid #293657;background:#0a1024;border-radius:12px;padding:18px 8px;text-align:center;min-height:94px}.roster-slot .avatar{font-size:24px;margin-bottom:9px}.roster-slot strong{display:block;font-size:11px;overflow-wrap:anywhere}.roster-slot small{display:block;color:#7583a8;font-size:9px;margin-top:5px}.roster-slot.empty{opacity:.45;border-style:dashed}.game-panel{padding:16px}.game-hud{display:flex;align-items:center;gap:22px;padding:8px 5px 15px}.game-hud>div:first-child,.game-hud>div:last-child{min-width:90px}.game-hud strong{display:block;font:700 18px Orbitron,sans-serif;margin-top:5px}.progress-wrap{flex:1}.progress-track{height:7px;background:#252d4b;border-radius:20px;overflow:hidden}.progress-track div{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));box-shadow:0 0 14px var(--cyan);transition:width .1s}.progress-wrap span{display:block;text-align:center;font-size:9px;letter-spacing:2px;color:#8290b5;margin-top:7px}.canvas-wrap{position:relative;border:1px solid #283354;border-radius:13px;overflow:hidden;background:#070b1b;touch-action:none}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#0508179c;padding:15px}.overlay.hidden{display:none!important}.overlay-card{max-width:360px;text-align:center;background:#10172deF;border:1px solid #354267;border-radius:17px;padding:25px;box-shadow:0 10px 40px #0007}.overlay-card h2{font:800 clamp(24px,4vw,40px) Orbitron,sans-serif;margin:0 0 10px}.overlay-card p:not(.eyebrow){color:#a9b5d6;font-size:12px;line-height:1.6}.overlay-card button{width:100%;margin-top:10px}.level-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.level-grid button{padding:10px 4px;font-size:9px}.level-grid button:disabled{opacity:.4;cursor:not-allowed}.game-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:13px 3px 3px}.flight-controls{display:flex;gap:10px;flex-wrap:wrap;padding:8px 3px}.flight-controls button{min-width:112px;min-height:48px;touch-action:none;user-select:none;-webkit-user-select:none}.flight-up{background:linear-gradient(100deg,#5df7ff,#9affee);color:#07111d}.flight-down{background:linear-gradient(100deg,#ff4fbd,#ff9ad8);color:#1c0715}.game-controls button{touch-action:manipulation}.game-controls>span{font-size:10px;color:#9aa7c9;letter-spacing:.5px;margin-right:auto}kbd{background:#202a49;border:1px solid #3a486f;padding:3px 6px;border-radius:4px;color:#fff}footer{text-align:center;color:#667395;font-size:10px;letter-spacing:1.5px;padding:18px}footer span{color:var(--pink)}
+@media(max-width:760px){body{padding:10px}.home-panel{grid-template-columns:1fr;gap:20px}.hero-copy h1{font-size:43px}.roster{grid-template-columns:repeat(2,1fr)}.roster-slot:last-child{grid-column:span 2}.room-code-card{flex-wrap:wrap}.room-code-card span{width:100%}.room-code-card strong{margin-right:auto}.game-hud{gap:8px}.game-hud>div:first-child,.game-hud>div:last-child{min-width:54px}.game-hud>div:nth-last-child(2){min-width:42px}.game-hud strong{font-size:13px}.hud-label{font-size:8px}.game-controls>span{width:100%;margin-bottom:3px}.button-row{flex-wrap:wrap}.button-row button{min-height:44px}}
+
+</style>
+</head>
+<body>
+  <div id="authGate" class="auth-gate">
+    <section class="auth-card">
+      <p class="eyebrow">NEON WAVE ACCOUNT</p>
+      <h1>Save your progress.</h1>
+      <p>Sign in to keep your coins, streak, Time Trial record and unlocked levels when you return on another device.</p>
+      <button id="googleAuthBtn" class="secondary">SIGN IN WITH GOOGLE</button>
+      <button id="microsoftAuthBtn" class="secondary">SIGN IN WITH MICROSOFT</button>
+      <button id="guestAuthBtn" type="button" class="secondary" style="width:100%;">👤 CONTINUE AS GUEST</button>
+      <p class="small-note">Guest mode lets you play without an account. Sign in to save progress online and use account-based multiplayer.</p>
+      <div class="auth-divider">OR USE EMAIL</div>
+      <div id="emailStartStep">
+        <label for="authEmail">EMAIL ADDRESS</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        <button id="sendCodeBtn" class="primary">SEND 8-DIGIT CODE</button>
+        <button id="showLoginBtn" class="auth-link">Already have an account? Sign in</button>
+      </div>
+      <div id="emailCodeStep" class="auth-hidden">
+        <label for="authCode">8-DIGIT VERIFICATION CODE</label><input id="authCode" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="12345678"><p id="authCodeTimer" class="small-note">Code expires in 05:00.</p>
+        <button id="verifyCodeBtn" class="primary">VERIFY EMAIL</button>
+        <button id="resendCodeBtn" class="auth-link">Resend verification code</button>
+      </div>
+      <div id="registerStep" class="auth-hidden">
+        <label for="authNewName">PLAYER NAME</label><input id="authNewName" maxlength="24" autocomplete="nickname" placeholder="Your player name">
+        <label for="authNewPassword">CREATE PASSWORD</label><input id="authNewPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+        <button id="createAccountBtn" class="primary">CREATE ACCOUNT</button>
+      </div>
+      <div id="loginStep" class="auth-hidden">
+        <label for="authLoginEmail">EMAIL ADDRESS</label><input id="authLoginEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        <label for="authLoginPassword">PASSWORD</label><input id="authLoginPassword" type="password" autocomplete="current-password" placeholder="Your password">
+        <button id="emailLoginBtn" class="primary">SIGN IN</button>
+        <button id="backToRegisterBtn" class="auth-link">Create a new account instead</button>
+      </div>
+      <p id="authMessage" class="auth-message" role="status"></p>
+    </section>
+  </div>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">◆</span><div><b>NEON WAVE</b><small>LEVELS · BOT RACE · TIME TRIAL · MULTIPLAYER</small></div></div>
+      <div class="pill"><span class="live-dot"></span> ARCADE BUILD</div>
+      <div class="pill">COINS: <strong id="coinTopCount">0</strong> 🪙 · STREAK: <strong id="streakCount">0</strong>d</div>
+    </header>
+
+    <section id="home" class="panel home-panel">
+      <div class="hero-copy">
+        <p class="eyebrow">DODGE. SURVIVE. FINISH.</p>
+        <h1>Own the<br><span>neon tunnel.</span></h1>
+        <p class="muted">Choose normal levels that get harder, race AI bots over 5,000 m with a 5-minute limit, or try the 2-minute Time Trial. Hold to rise and release to fall!</p>
+      </div>
+      <div class="form-grid">
+        <div id="authAccountBadge" class="small-note" aria-live="polite">PLAYER PROFILE</div><button id="switchAccountBtn" class="auth-link" type="button">SWITCH / SIGN IN TO AN ACCOUNT</button>
+        <label for="playerName">PLAYER NAME</label>
+        <input id="playerName" maxlength="16" value="Pilot" autocomplete="nickname" placeholder="Enter a name">
+        <label for="redeemCode">REDEEM CODE · GET 5 LIVES</label>
+        <p class="small-note">COINS: <strong id="coinCount">0</strong> 🪙 · Have an access phrase? Enter it here to reveal today’s redeem code.</p>
+        <div class="redeem-row"><input id="redeemCode" maxlength="20" placeholder="Enter today’s code" aria-label="Redeem code"><button id="redeemBtn" class="secondary">REDEEM</button></div>
+        <p id="redeemMessage" class="redeem-message" aria-live="polite">Enter your redeem code.</p>
+        <button id="repairStreakBtn" class="secondary auth-hidden">REPAIR STREAK · 10 COINS</button>
+        <div class="button-row"><button id="buy3Btn" class="secondary">BUY 3 LIVES · 50 COINS</button><button id="buy5Btn" class="secondary">BUY 5 LIVES · 80 COINS</button></div>
+        <p id="bestTrialHome" class="small-note">TIME TRIAL BEST: 0 m</p>
+        <div class="button-row">
+          <button id="levelsBtn" class="primary">▶ NORMAL LEVELS</button>
+          <button id="raceBtn" class="secondary">🏁 5000 M RACE · 5 MIN</button>
+          <button id="timeTrialBtn" class="secondary">⏱ TIME TRIAL · 2 MIN</button>
+          <button id="createBtn" class="secondary">＋ CREATE PUBLIC ROOM</button>
+          <button id="privateCreateBtn" class="secondary">🔒 CREATE PRIVATE ROOM</button>
+          <button id="oneVsOneBtn" class="secondary">⚔️ 1 VS 1 RACE</button>
+        </div>
+        <div class="join-row">
+          <input id="roomInput" maxlength="16" placeholder="ROOM CODE" aria-label="Room code">
+          <button id="joinBtn" class="secondary">JOIN ROOM</button>
+        </div>
+        <label for="serverUrl">MULTIPLAYER SERVER · RENDER</label>
+        <div class="join-row">
+          <input id="serverUrl" inputmode="url" placeholder="https://your-game-server.onrender.com" aria-label="Render server URL">
+          <button id="saveServerBtn" class="secondary">SAVE SERVER</button>
+        </div>
+        <p id="serverStatus" class="small-note">After deploying the server on Render, paste its https:// address here once. This setting stays saved in this browser.</p>
+        <p class="small-note">Public rooms are visible to online pilots. Private rooms require a room code. Rooms auto-start at 10 players; the host can start manually with at least 3.</p>
+      </div>
+    </section>
+
+    <section id="lobby" class="panel lobby-panel hidden">
+      <div class="section-heading"><div><p class="eyebrow">RACE LOBBY</p><h2>Ready up, pilots.</h2></div><button id="backBtn" class="icon-button" aria-label="Back to menu">✕</button></div>
+      <div class="room-code-card"><span>ROOM CODE</span><strong id="roomCode">WAVE-000</strong><button id="copyCodeBtn" class="secondary compact">COPY</button></div>
+      <div class="lobby-status"><span class="live-dot"></span><span id="lobbyStatus">Waiting for pilots</span><b id="playerCount">1 / 5</b></div>
+      <div id="roster" class="roster"></div>
+      <div class="button-row">
+        <button id="startLobbyBtn" class="primary">▶ START PRACTICE RACE</button>
+        <button id="leaveRoomBtn" class="secondary">LEAVE ROOM</button>
+      </div>
+      <p class="small-note">The room code identifies this exact server room. Live player positions and race distance are shared with connected pilots. Each player still generates their own obstacle layout.</p>
+    </section>
+
+    <section id="gamePanel" class="panel game-panel hidden">
+      <div class="game-hud">
+        <div><span class="hud-label">DISTANCE</span><strong id="distanceText">0 m</strong></div>
+        <div class="progress-wrap"><div class="progress-track"><div id="progressFill"></div></div><span id="progressLabel">5000 M FINISH</span></div>
+        <div><span class="hud-label">TIME LEFT</span><strong id="timerText">5:00</strong></div>
+        <div><span class="hud-label">LIVES</span><strong id="livesText">0</strong></div>
+        <div><span class="hud-label">STATUS</span><strong id="statusText">READY</strong></div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Neon Wave game area"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-card"><p class="eyebrow">READY, PILOT?</p><h2>5000 metres.</h2><p>Hold the screen, mouse button, or SPACE to rise. Release to fall.</p><button id="beginBtn" class="primary">START RACE</button></div>
+        </div>
+      </div>
+      <div class="flight-controls"><button id="riseBtn" class="flight-up" type="button">▲ HOLD TO RISE</button><button id="fallBtn" class="flight-down" type="button">▼ HOLD TO DIVE</button><span class="small-note">Keyboard: ↑ / SPACE to rise · ↓ to dive</span></div>
+      <div class="game-controls"><span>HOLD FLIGHT BUTTONS OR USE ARROW KEYS</span><button id="pauseBtn" class="secondary compact">Ⅱ PAUSE</button><button id="retryBtn" class="secondary compact">↻ RESTART</button><button id="menuBtn" class="secondary compact">MENU</button></div>
+      <p id="gameMessage" class="small-note">Tip: short taps help you thread through tight gaps.</p>
+    </section>
+    <footer>NEON WAVE <span>•</span> Lightweight HTML5 Canvas build</footer>
+  </main>
+  <script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  let neonClientId = localStorage.getItem("neonWaveClientId") || "";
+  let guestClientId = localStorage.getItem("neonWaveGuestClientId") || ("guest_" + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2)));
+  localStorage.setItem("neonWaveGuestClientId", guestClientId);
+  let isAuthenticated = false, hydratingAccount = false, emailVerificationToken = "";
+  let authProvider = "guest", authEmail = "";
+  const savedPilotName = localStorage.getItem("neon_wave_name");
+  if (savedPilotName && $("playerName")) $("playerName").value = savedPilotName;
+  const home = $("home"), lobby = $("lobby"), gamePanel = $("gamePanel");
+  const canvas = $("gameCanvas"), ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  let currentRoom = "", playerName = savedPilotName || $("playerName").value || "Pilot", gameState = "ready";
+  let netRoom = null, sendPresence = null, sendRoomEvent = null, onPresence = null, onRoomEvent = null, localPeerId = "local";
+  let roomJoinRole = "host", roomPeerSeen = false, roomJoinTimeout = 0;
+  const roomPlayers = new Map(), remotePlayers = new Map();
+  let networkConnectPromise = null, lastStateSend = 0;
+  let serverBaseUrl = localStorage.getItem("neonWaveServerUrl") || (location.hostname.endsWith(".onrender.com") ? location.origin : "");
+  let disconnectingRoom = false;
+  let holding = false, flightDirection = 0, paused = false, raf = 0, lastTime = 0, distance = 0;
+  let ship = {x:170,y:H/2,vy:0,r:13}, obstacles = [], particles = [], elapsed = 0, lastSpawn = 0;
+  let practice = true, countdown = 0, score = 0, crashed = false;
+  let mode = "race", level = 1, targetDistance = 5000;
+  let lives = Math.max(0, Number(localStorage.getItem("neonWaveLives") || 0));
+  let coins = Math.max(0, Number(localStorage.getItem("neonWaveCoins") || 0));
+  let roomVisibility = "public", roomMode = "race", hasStartedMatch = false;
+  function updateCoins(){ coins=Math.floor(Number(coins)||0); localStorage.setItem("neonWaveCoins",String(coins)); const n=$("coinCount"); if(n)n.textContent=String(coins); const top=$("coinTopCount");if(top)top.textContent=String(coins); }
+  async function buyLifePack(pack){try{const r=await fetch("/api/auth/buy-lives",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({pack})});const data=await r.json();if(!r.ok)throw new Error(data.error||"Purchase failed.");coins=data.coins;updateCoins();lives+=data.lives;updateLives();$("redeemMessage").textContent=`Purchased ${data.lives} lives!`;}catch(e){if(Number.isFinite(Number(e.coins))){coins=Number(e.coins);updateCoins();}$("redeemMessage").textContent=e.message;}}
+  let bestTrialDistance = Math.max(0, Number(localStorage.getItem("neonWaveBestTrial") || 0));
+  let timeLimit = 300, timeRemaining = 300, respawnRemaining = 0;
+  let portal = null, bots = [];
+  let unlockedLevel = Math.max(1, Number(localStorage.getItem("neonWaveUnlockedLevel") || 1));
+  let lobbyStartRole = "", localReadyForRoom = false, lobbyStartDeadline = 0, lobbyTimerHandle = 0;
+  const colors = ["#5df7ff","#ff4fbd","#b6ff5d","#b18cff","#ffb45d"];
+  const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+  const rand = (a,b) => a + Math.random()*(b-a);
+  function show(which){ [home,lobby,gamePanel].forEach(s=>s.classList.add("hidden")); which.classList.remove("hidden"); }
+  function returnToMenu(){cancelAnimationFrame(raf);raf=0;flightDirection=0;holding=false;paused=false;gameState="ready";show(home);}
+  function randomCode(){ return "WAVE-" + Math.random().toString(36).slice(2,5).toUpperCase(); }
+  function clearLobbyCountdown(){ if(lobbyTimerHandle){clearInterval(lobbyTimerHandle);lobbyTimerHandle=0;} }
+  function updateBestTrialDisplay(){ const node=$("bestTrialHome"); if(node) node.textContent=`TIME TRIAL BEST: ${Math.floor(bestTrialDistance)} m`; }
+  function localDateStamp(){ const n=new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`; }
+  function abortLobbyPlayer(){
+    clearLobbyCountdown();
+    const msg = "Race entry cancelled: you didn't press READY within 15 seconds.";
+    disconnectRoom().finally(()=>{show(home);$("redeemMessage").textContent=msg;});
+  }
+  function renderRoster(){
+    const roster = $("roster"); roster.innerHTML = "";
+    const players = Array.from(roomPlayers.values());
+    if (!players.some(p => p.id === localPeerId)) players.unshift({id:localPeerId,name:playerName});
+    for(let i=0;i<players.length;i++){
+      const person = players[i];
+      const slot = document.createElement("div");
+      slot.className = "roster-slot" + (person ? "" : " empty");
+      slot.innerHTML = `<div class="avatar">${person ? "🚀" : "＋"}</div><strong>${person ? escapeHtml(person.name) : "Open slot"}</strong><small>${person ? (person.id === localPeerId ? "YOU · READY" : "CONNECTED · READY") : "WAITING FOR PLAYER"}</small>`;
+      roster.appendChild(slot);
+    }
+    $("playerCount").textContent = `${players.length} online`;
+    $("lobbyStatus").textContent = roomPeerSeen ? "Connected · exact room match found" : netRoom && roomJoinRole === "host" ? "Room created · waiting for pilots" : netRoom ? "Searching for this exact room code…" : "Connecting to room network…";
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function getRenderWsUrl(){
+    const raw = ($("serverUrl")?.value || serverBaseUrl || "").trim();
+    if(!raw) return "";
+    try{
+      const u = new URL(raw.includes("://") ? raw : "https://" + raw);
+      if(!["https:","http:","wss:","ws:"].includes(u.protocol)) return "";
+      u.protocol = (u.protocol === "https:" || u.protocol === "wss:") ? "wss:" : "ws:";
+      u.pathname = "/ws";
+      u.search = ""; u.hash = "";
+      return u.toString();
+    }catch(e){ return ""; }
+  }
+  function gemApiBase(){ return location.origin; }
+  function updateGemHud(coinTotal, streak){
+    if(Number.isFinite(Number(coinTotal))){coins=Math.floor(Number(coinTotal));hydratingAccount=true;updateCoins();hydratingAccount=false;}
+    if(streak!==undefined){const streakEl=$("streakCount");if(streakEl)streakEl.textContent=String(Math.max(0,Math.floor(Number(streak)||0)));}
+  }
+  function setRepairAvailable(available){const b=$("repairStreakBtn");if(b)b.classList.toggle("auth-hidden",!available);}
+  async function saveAccountProgress(){
+    if(!isAuthenticated||hydratingAccount)return;
+    try{await fetch("/api/auth/profile",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({bestTrialDistance,unlockedLevel,lives})});}catch(_){}
+  }
+  async function applyAccountProfile(data){
+    if(!data||!data.user)return;
+    isAuthenticated=true;authProvider=data.user.provider||"email";authEmail=data.user.email||"";neonClientId=data.user.id;localStorage.setItem("neonWaveClientId",neonClientId);
+    localStorage.setItem("neonWaveSignedIn","true");localStorage.removeItem("neonWaveAuthEmail");
+    playerName=(data.user.name||"Pilot").slice(0,24);localStorage.setItem("neon_wave_name",playerName);if($("playerName"))$("playerName").value=playerName;
+    hydratingAccount=true;coins=Math.trunc(Number(data.coins)||0);
+    const migrationKey="neonWaveLocalProgressMigrated_"+data.user.id;
+    const alreadyMigrated=!!localStorage.getItem(migrationKey);
+    const localBest=localStorage.getItem("neonWaveBestTrial"),localUnlocked=localStorage.getItem("neonWaveUnlockedLevel"),localLives=localStorage.getItem("neonWaveLives");
+    bestTrialDistance=Math.max(0,Math.floor(Number(data.bestTrialDistance)||0),alreadyMigrated?0:Math.floor(Number(localBest)||0));
+    unlockedLevel=Math.max(1,Math.floor(Number(data.unlockedLevel)||1),alreadyMigrated?1:Math.floor(Number(localUnlocked)||1));
+    lives=Math.max(0,Math.floor(Number(data.lives)||0),alreadyMigrated?0:Math.floor(Number(localLives)||0));
+    localStorage.setItem(migrationKey,"1");
+    try{const claimed=await authRequest("/api/auth/claim-guest",{guestClientId});if(claimed&&claimed.ok){coins=Math.trunc(Number(claimed.coins)||coins);lives=Math.max(lives,Math.floor(Number(claimed.lives)||0));bestTrialDistance=Math.max(bestTrialDistance,Math.floor(Number(claimed.bestTrialDistance)||0));unlockedLevel=Math.max(unlockedLevel,Math.floor(Number(claimed.unlockedLevel)||1));}}catch(_){}
+    updateCoins();updateLives();localStorage.setItem("neonWaveBestTrial",String(bestTrialDistance));localStorage.setItem("neonWaveUnlockedLevel",String(unlockedLevel));updateBestTrialDisplay();if($("streakCount"))$("streakCount").textContent=String(data.streak||0);setRepairAvailable(!!data.repairAvailable);hydratingAccount=false;saveAccountProgress();
+    const badge=$("authAccountBadge");if(badge)badge.textContent=`${authProvider.toUpperCase()} · ${playerName}`;
+    $("authGate").classList.add("auth-hidden");
+    show(home);
+  }
+  function continueAsGuest(){
+    const chosenName=( $("playerName")?.value || localStorage.getItem("neonWavePlayerName") || localStorage.getItem("neon_wave_name") || "Guest" ).trim().slice(0,16)||"Guest";
+    playerName=chosenName;authProvider="guest";authEmail="";isAuthenticated=false;neonClientId=guestClientId;
+    localStorage.setItem("neonWavePlayerName",playerName);localStorage.setItem("neon_wave_name",playerName);localStorage.setItem("neonWaveSignedIn","guest");
+    localStorage.removeItem("neonWaveAuthEmail");localStorage.setItem("neonWaveClientId",guestClientId);
+    if($("playerName"))$("playerName").value=playerName;
+    if($("authAccountBadge"))$("authAccountBadge").textContent=`GUEST · ${playerName}`;
+    stopAuthCodeTimer();show(home);$("authGate").classList.add("auth-hidden");
+    updateLives();updateBestTrialDisplay();updateCoins();
+  }
+  async function loadGemProfile(){
+    try{const response=await fetch("/api/auth/me",{cache:"no-store"});if(!response.ok)throw new Error("Sign in required");const data=await response.json();applyAccountProfile(data);if(data.daily&&data.daily.message&&data.daily.delta!==0&&$("redeemMessage"))$("redeemMessage").textContent=data.daily.message;}
+    catch(_){isAuthenticated=false;$("authGate").classList.remove("auth-hidden");}
+  }
+  async function settleSoloGems(won){
+    const base=gemApiBase();
+    if(!base) return;
+    try{
+      const response=await fetch(base+"/api/gems/settle",{
+        method:"POST",
+        headers:{"content-type":"application/json"},
+        body:JSON.stringify({
+          clientId:neonClientId,
+          name:playerName||$("playerName").value||"Pilot",
+          mode,
+          won:Boolean(won),
+          distance:Math.floor(distance),
+          matchId:crypto.randomUUID()
+        })
+      });
+      if(!response.ok) return;
+      const settlement=await response.json();
+      const result=settlement.results?.[neonClientId];
+      if(result){
+        updateGemHud(result.coins);
+        if($("gameMessage")) $("gameMessage").textContent=result.message;
+      }
+    }catch(_){}
+  }
+  function saveRenderServer(){
+    const raw = $("serverUrl").value.trim().replace(/\/$/, "");
+    if(!raw){ serverBaseUrl=""; localStorage.removeItem("neonWaveServerUrl"); $("serverStatus").textContent="Server address cleared. Enter your Render URL before creating or joining a room."; return; }
+    try{
+      const u = new URL(raw.includes("://") ? raw : "https://" + raw);
+      if(!["https:","http:","wss:","ws:"].includes(u.protocol)) throw new Error("Unsupported address");
+      serverBaseUrl = u.origin;
+      localStorage.setItem("neonWaveServerUrl", serverBaseUrl);
+      $("serverUrl").value = serverBaseUrl;
+      $("serverStatus").textContent="Server address saved on this browser. Create or join a room to test it.";
+      loadGemProfile();
+    }catch(e){ $("serverStatus").textContent="That address does not look right. Paste the Render URL, for example https://your-game-server.onrender.com."; }
+  }
+  function sendServerMessage(payload){
+    if(netRoom && netRoom.readyState === WebSocket.OPEN){
+      try{netRoom.send(JSON.stringify(payload));return true;}catch(e){}
+    }
+    return false;
+  }
+  function handleRoomEvent(data, peerId){
+    if(!data || !data.type) return;
+    if(data.mode) roomMode=data.mode;
+    if(data.type === "start-request"){
+      if(lobbyStartRole === "host") return;
+      clearLobbyCountdown(); lobbyStartRole="guest"; localReadyForRoom=false;
+      lobbyStartDeadline=Number(data.deadline)||Date.now()+15000;
+      $("startLobbyBtn").disabled=false; $("startLobbyBtn").textContent="I’M READY · JOIN RACE";
+      const tick=()=>{
+        const left=Math.max(0,Math.ceil((lobbyStartDeadline-Date.now())/1000));
+        $("lobbyStatus").textContent=localReadyForRoom ? `Ready! Race starts in ${left}s…` : `Press READY within ${left}s or you’ll be removed`;
+        if(left<=0){clearLobbyCountdown();if(!localReadyForRoom)abortLobbyPlayer();}
+      };
+      tick(); lobbyTimerHandle=setInterval(tick,200);
+    } else if(data.type === "ready"){
+      if(lobbyStartRole === "host") $("lobbyStatus").textContent=`${String(data.name||"A pilot").slice(0,16)} is ready · race starts in ${Math.max(0,Math.ceil((lobbyStartDeadline-Date.now())/1000))}s`;
+    } else if(data.type === "start"){
+      if(roomMode==="1v1" && roomPlayers.size<2){$("lobbyStatus").textContent="Waiting for your 1v1 opponent.";return;}
+      if(data.automatic || (lobbyStartRole === "guest" && localReadyForRoom) || lobbyStartRole === "host"){clearLobbyCountdown();startGame(false);}
+    }
+  }
+  async function disconnectRoom(){
+    disconnectingRoom = true;
+    clearLobbyCountdown();
+    if(roomJoinTimeout){clearTimeout(roomJoinTimeout);roomJoinTimeout=0;}
+    const oldSocket = netRoom;
+    netRoom=null; sendPresence=null; sendRoomEvent=null; onPresence=null; onRoomEvent=null;
+    roomPlayers.clear(); remotePlayers.clear(); roomPeerSeen=false;
+    lobbyStartRole=""; localReadyForRoom=false; lobbyStartDeadline=0;
+    if(oldSocket){try{oldSocket.close(1000,"Leaving room");}catch(e){}}
+    networkConnectPromise=null;
+    disconnectingRoom = false;
+  }
+  async function connectRoom(code, asHost){
+    await disconnectRoom();
+    roomJoinRole=asHost ? "host" : "guest";
+    lobbyStartRole=asHost ? "" : "guest";
+    localReadyForRoom=false;
+    const startBtn=$("startLobbyBtn"); if(startBtn){startBtn.disabled=false;startBtn.textContent=asHost?"▶ START PRACTICE RACE":"I’M READY · JOIN RACE";}
+    roomPlayers.set(localPeerId,{id:localPeerId,name:playerName});
+    renderRoster();
+    const endpoint=getRenderWsUrl();
+    if(!endpoint){
+      $("lobbyStatus").textContent="Render server URL is missing.";
+      show(home);
+      $("serverStatus").textContent="Paste the server URL from your Render dashboard and press SAVE SERVER first.";
+      return;
+    }
+    const joinUrl=new URL(endpoint);
+    joinUrl.searchParams.set("room",String(code).toUpperCase());
+    joinUrl.searchParams.set("name",playerName);
+    joinUrl.searchParams.set("clientId",neonClientId);
+    joinUrl.searchParams.set("role",asHost?"host":"guest");
+    joinUrl.searchParams.set("visibility",roomVisibility);
+    joinUrl.searchParams.set("mode",roomMode);
+    networkConnectPromise = new Promise((resolve)=>{
+      let welcomed=false;
+      let socket;
+      try{socket=new WebSocket(joinUrl.toString());}
+      catch(err){$("lobbyStatus").textContent="Could not open multiplayer connection. Check the Render URL."; resolve(); return;}
+      netRoom=socket;
+      let heartbeatHandle=0;
+      socket.addEventListener("open",()=>{
+        if(netRoom!==socket)return;
+        $("lobbyStatus").textContent="Connected to Render · checking room…";
+        heartbeatHandle=setInterval(()=>{if(socket.readyState===WebSocket.OPEN)sendServerMessage({type:"heartbeat"});},25000);
+        resolve();
+      },{once:true});
+      socket.addEventListener("message",(ev)=>{
+        let packet; try{packet=JSON.parse(ev.data);}catch(e){return;}
+        if(!packet || typeof packet.type!=="string")return;
+        if(packet.type==="welcome"){
+          welcomed=true; localPeerId=String(packet.id||localPeerId);
+          if(packet.gems){updateGemHud(packet.gems.coins,packet.gems.streak);setRepairAvailable(!!packet.gems.repairAvailable);}
+          roomPlayers.clear(); remotePlayers.clear();
+          (packet.players||[]).forEach(p=>{if(p && p.id)roomPlayers.set(p.id,{id:p.id,name:String(p.name||"Pilot").slice(0,16)});});
+          roomPlayers.set(localPeerId,{id:localPeerId,name:playerName});
+          roomPeerSeen=roomPlayers.size>1; renderRoster();
+          sendPresence=payload=>sendServerMessage({type:"presence",data:payload});
+          sendRoomEvent=payload=>sendServerMessage({type:"event",data:payload});
+          onPresence=(payload)=>{}; onRoomEvent=handleRoomEvent;
+          sendPresence({name:playerName});
+          $("serverStatus").textContent="Connected to Render multiplayer server.";
+        } else if(packet.type==="gems-settled"){
+          const result=packet.settlement?.results?.[neonClientId];
+          if(result){
+            updateGemHud(result.coins);
+            $("gameMessage").textContent=result.message;
+          }
+        } else if(packet.type==="player-joined"){
+          const p=packet.player;if(p&&p.id&&p.id!==localPeerId){roomPlayers.set(p.id,{id:p.id,name:String(p.name||"Pilot").slice(0,16)});roomPeerSeen=true;renderRoster();}
+        } else if(packet.type==="player-left"){
+          roomPlayers.delete(packet.id);remotePlayers.delete(packet.id);roomPeerSeen=roomPlayers.size>1;renderRoster();
+        } else if(packet.type==="presence"){
+          if(packet.id&&packet.id!==localPeerId){roomPlayers.set(packet.id,{id:packet.id,name:String(packet.name||"Pilot").slice(0,16)});roomPeerSeen=true;renderRoster();}
+        } else if(packet.type==="event"){
+          if(onRoomEvent)onRoomEvent(packet.data,packet.id);
+        } else if(packet.type==="state"){
+          if(packet.id&&packet.id!==localPeerId&&packet.state){
+            const previous=remotePlayers.get(packet.id)||{};
+            remotePlayers.set(packet.id,{...previous,...packet.state,name:String(packet.state.name||roomPlayers.get(packet.id)?.name||"Pilot").slice(0,16),receivedAt:Date.now()});
+          }
+        } else if(packet.type==="error"){
+          const msg=String(packet.message||"Could not join room.");
+          $("redeemMessage").textContent=msg;
+          $("serverStatus").textContent=msg;
+          if(packet.code==="ROOM_NOT_FOUND"||packet.code==="ROOM_FULL"){
+            show(home); try{socket.close();}catch(e){}
+          }
+        }
+      });
+      socket.addEventListener("close",()=>{
+        if(heartbeatHandle)clearInterval(heartbeatHandle);
+        if(netRoom!==socket)return;
+        netRoom=null;sendPresence=null;sendRoomEvent=null;onPresence=null;onRoomEvent=null;
+        if(!disconnectingRoom && !welcomed){
+          show(home);$("redeemMessage").textContent=asHost?"Server disconnected before the room was created. Check the Render deploy logs.":`Room ${String(code).toUpperCase()} not found, full, or host offline. Check the code and keep the host connected.`;
+        } else if(!disconnectingRoom){$("lobbyStatus").textContent="Server connection closed. Return to the menu and reconnect.";}
+        resolve();
+      });
+      socket.addEventListener("error",()=>{
+        if(netRoom===socket){$("lobbyStatus").textContent="Network connection failed. Check the Render URL and service status.";}
+        resolve();
+      });
+      setTimeout(()=>{if(netRoom===socket&&!welcomed){$("lobbyStatus").textContent="Waiting for Render server response… (a sleeping free service may take about a minute to wake up)";}},2500);
+    });
+    return networkConnectPromise;
+  }
+  function enterLobby(code, asHost=true){
+    mode = "race";
+    playerName = ($("playerName").value.trim() || "Pilot").slice(0,16);
+    localStorage.setItem("neon_wave_name",playerName);
+    currentRoom = String(code || randomCode()).trim().toUpperCase();
+    roomJoinRole = asHost ? "host" : "guest";
+    $("roomCode").textContent = currentRoom + (roomMode==="1v1"?" · 1V1":"");
+    roomPlayers.clear(); roomPlayers.set(localPeerId,{id:localPeerId,name:playerName});
+    renderRoster(); show(lobby); connectRoom(currentRoom, asHost);
+  }
+  async function refreshRoomDirectory(){
+    const base=serverBaseUrl || (location.hostname.endsWith(".onrender.com") ? location.origin : "");
+    if(!base)return;
+    try{
+      const [rr,oo]=await Promise.all([fetch(base+"/api/rooms",{cache:"no-store"}),fetch(base+"/api/online",{cache:"no-store"})]);
+      const rooms=await rr.json(), online=await oo.json();
+      const rn=$("publicRooms"); if(rn){rn.innerHTML=""; if(!rooms.length)rn.textContent="No public rooms yet. Create one!"; rooms.forEach(r=>{const b=document.createElement("button");b.className="secondary compact";b.style.margin="4px";b.textContent=`${r.mode==="1v1"?"1v1":"RACE"} · ${r.code} · ${r.count} pilots`;b.addEventListener("click",()=>{roomMode=r.mode;roomVisibility="public";$("roomInput").value=r.code;enterLobby(r.code,false);});rn.appendChild(b);});}
+      const on=$("onlinePlayers"); if(on){on.textContent=online.length?online.map(p=>p.name).join(" · "):"No pilots online yet.";}
+    }catch(e){const rn=$("publicRooms");if(rn)rn.textContent="Room directory unavailable. Check the Render server.";}
+  }
+  setInterval(refreshRoomDirectory,5000);
+  
+  function updateLives(){
+    lives=Math.max(0,lives|0); $("livesText").textContent=String(lives);
+    localStorage.setItem("neonWaveLives",String(lives)); refreshRedeemState();
+    saveAccountProgress();
+  }
+  function formatTime(seconds){const t=Math.max(0,Math.ceil(seconds));return `${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}`;}
+  function updateTimerText(){$("timerText").textContent=formatTime(timeRemaining);}
+  function progressRatio(){return mode==="trial"?clamp((timeLimit-timeRemaining)/timeLimit,0,1):clamp(distance/Math.max(1,targetDistance),0,1);}
+  function todaysCode(){
+    return "NEON" + localDateStamp().replace(/-/g,"");
+  }
+  function redeemCode(){
+    const code = $("redeemCode").value.trim().toUpperCase().replace(/\s+/g,"");
+    // Secret access phrase reveals the current redeem code; it does not redeem lives.
+    if(code === "TUK@TUK88") {
+      const message = "TODAY'S REDEEM CODE: " + todaysCode() + " · Enter that code to claim 5 lives.";
+      const out = $("redeemMessage");
+      out.textContent = message;
+      out.style.display = "block";
+      out.style.visibility = "visible";
+      out.style.color = "#5df7ff";
+      out.setAttribute("role", "status");
+      $("redeemCode").value = "";
+      return;
+    }
+    if(code !== todaysCode()) { const out=$("redeemMessage"); out.textContent = "Invalid or expired code."; out.style.display="block"; out.style.visibility="visible"; return; }
+    const redeemedOn=localStorage.getItem("neonWaveRedeemedOn") || "";
+    if(redeemedOn === localDateStamp()) { $("redeemMessage").textContent = "Already redeemed today."; return; }
+    lives+=5; localStorage.setItem("neonWaveRedeemedOn",localDateStamp()); updateLives(); $("redeemCode").value="";
+    $("redeemMessage").textContent="Code accepted! +5 lives.";
+  }
+  function refreshRedeemState(){
+    const usedToday=(localStorage.getItem("neonWaveRedeemedOn")||"")===localDateStamp();
+    const canRedeem=!usedToday;
+    // Invalid codes never reveal the correct code.
+    $("redeemBtn").disabled=false;
+    $("redeemBtn").textContent=usedToday?"REDEEMED TODAY":canRedeem?"REDEEM":`${lives} LIVES ACTIVE`;
+  }
+  function resetGame(){
+    cancelAnimationFrame(raf); raf=0; holding=false; flightDirection=0; paused=false;
+    gameState="ready"; distance=0; elapsed=0; lastSpawn=0; countdown=0; score=0; crashed=false;
+    targetDistance = mode === "levels" ? 500 + (level - 1) * 150 : mode === "trial" ? 999999999 : 5000;
+    timeLimit=mode==="trial"?120:300; timeRemaining=timeLimit; respawnRemaining=0; updateTimerText();
+    portal = null; bots = mode === "race" ? [ {name:"NOVA",y:H*.35,progress:0,speed:rand(17,33),color:"#ff4fbd",alive:true,skill:rand(.45,.9)},{name:"PIXEL",y:H*.65,progress:0,speed:rand(17,33),color:"#b6ff5d",alive:true,skill:rand(.45,.9)},{name:"ORBIT",y:H*.5,progress:0,speed:rand(17,33),color:"#b18cff",alive:true,skill:rand(.45,.9)} ] : [];
+    ship={x:170,y:H/2,vy:0,r:13}; obstacles=[]; particles=[];
+    $("distanceText").textContent="0 m"; $("progressFill").style.width="0%"; $("statusText").textContent="READY"; updateLives();
+    $("progressLabel").textContent = mode === "levels" ? `LEVEL ${level} · ${targetDistance} M` : mode === "trial" ? "TIME TRIAL · 2 MINUTES" : "5000 M RACE · 5 MINUTES";
+    $("pauseBtn").textContent="Ⅱ PAUSE"; $("gameMessage").textContent="Tip: short taps help you thread through tight gaps.";
+    $("overlay").classList.remove("hidden");
+    $("overlay").innerHTML = mode === "levels" ? `<div class="overlay-card"><p class="eyebrow">NORMAL LEVELS · LEVEL ${level}</p><h2>Ready?</h2><p>Reach ${targetDistance} m and enter the finish portal. Obstacles tighten and speed up as you progress. 5-minute limit.</p><button id="beginBtn" class="primary">START LEVEL ${level}</button><button id="levelMenuBtn" class="secondary">LEVEL SELECT</button></div>` : mode === "trial" ? `<div class="overlay-card"><p class="eyebrow">TIME TRIAL</p><h2>2 minutes.</h2><p>Cover as much distance as possible. Each crash costs 2 seconds; the timer keeps running. Your best: ${Math.floor(bestTrialDistance)} m.</p><button id="beginBtn" class="primary">START TIME TRIAL</button></div>` : '<div class="overlay-card"><p class="eyebrow">5000 M RACE</p><h2>5-minute limit.</h2><p>Race the bots to the finish portal. Obstacles get faster and tighter as you go.</p><button id="beginBtn" class="primary">START RACE</button></div>';
+    $("beginBtn").addEventListener("click", beginRace);
+    const levelMenuBtn = $("levelMenuBtn"); if (levelMenuBtn) levelMenuBtn.addEventListener("click", showLevelSelect);
+    draw();
+  }
+  function startGame(fromPractice=true){
+    practice=fromPractice; mode = fromPractice ? "race" : mode; show(gamePanel); resetGame();
+  }
+  function showLevelSelect(){
+    const choices = Array.from({length:Math.max(1,unlockedLevel)}, (_,i)=>i+1).map(n => `<button class="primary" data-level="${n}">LEVEL ${n}</button>`).join("");
+    $("overlay").classList.remove("hidden");
+    $("overlay").innerHTML = `<div class="overlay-card"><p class="eyebrow">NORMAL LEVELS · ENDLESS PROGRESSION</p><h2>Choose level</h2><p>Clear a level to unlock the next. There is no final level; courses keep getting longer.</p><div class="level-grid">${choices}</div><button id="levelSelectBack" class="secondary">BACK</button></div>`;
+    $("overlay").querySelectorAll("[data-level]").forEach(btn=>btn.addEventListener("click",()=>{level=Number(btn.dataset.level);mode="levels";resetGame();}));
+    $("levelSelectBack").addEventListener("click",()=>returnToMenu());
+  }
+  function startLevel(n=1){ mode="levels"; level=n; show(gamePanel); resetGame(); }
+
+  function beginRace(){
+    if(gameState==="running" || gameState==="respawning")return;
+    flightDirection=0;holding=false;
+    $("overlay").classList.add("hidden");gameState="running";$("statusText").textContent="RACING";
+    lastTime=performance.now();raf=requestAnimationFrame(loop);
+  }
+  function loop(now){
+    const backgroundRace=gameState==="crashed" && mode==="race";
+    if((gameState!=="running"&&gameState!=="respawning"&&!backgroundRace)||paused)return;
+    const dt=Math.min(.034,(now-lastTime)/1000||.016);lastTime=now;
+    if(backgroundRace){
+      elapsed+=dt;timeRemaining=Math.max(0,timeRemaining-dt);updateTimerText();advanceBots(dt,false);
+      if(timeRemaining<=0){timeExpired();return;}
+      draw();broadcastOwnState(now);raf=requestAnimationFrame(loop);return;
+    }
+    update(dt);draw();broadcastOwnState(now);
+    if(gameState==="running"||gameState==="respawning"||(gameState==="crashed"&&mode==="race"))raf=requestAnimationFrame(loop);
+  }
+  function advanceBots(dt, collideWithObstacles=true){
+    if(mode!=="race") return;
+    for(const bot of bots){
+      if(!bot.alive) continue;
+      const surge=Math.sin(elapsed*(0.55+bot.skill)+bot.name.length)*5.5;
+      const pace=clamp(bot.speed+surge,13,35);
+      const oldProgress=bot.progress;
+      // Reactive AI: steer toward the safest upcoming obstacle gap instead of drifting randomly.
+      const upcoming = obstacles.filter(o => o.x > 90 && o.x < 440).sort((a,b)=>a.x-b.x)[0];
+      if(upcoming){ const safeY=clamp(upcoming.gapY,upcoming.gap/2+28,H-upcoming.gap/2-28); bot.y += clamp(safeY-bot.y,-1,1)*dt*(10+bot.skill*12); }
+      else { const target=H*(.25+.5*(.5+.5*Math.sin(elapsed*(.45+bot.skill*.4)+bot.name.length))); bot.y += clamp(target-bot.y,-1,1)*dt*6; }
+      bot.y=clamp(bot.y,45,H-45);
+      bot.progress=Math.min(5000,bot.progress+pace*dt);
+      const botX=70+(bot.progress/5000)*(W-180);
+      if(collideWithObstacles){
+        for(const o of obstacles){
+          const obstacleDistance=distance+(o.x-ship.x)/3.25;
+          if(obstacleDistance>=oldProgress && obstacleDistance<=bot.progress+2){
+            const top=o.gapY-o.gap/2,bottom=o.gapY+o.gap/2;
+            const botY=bot.y+Math.sin(elapsed*1.8+bot.name.length)*26;
+            if(botY<top+10 || botY>bottom-10 || (o.type==="gear" && Math.random()<.22)){
+              bot.alive=false;bot.deathX=botX;bot.deathY=botY;break;
+            }
+          }
+        }
+      } else if(Math.random()<0.0015*dt){
+        // While the player is down, rivals still encounter occasional hazards off-screen.
+        bot.alive=false;bot.deathX=botX;bot.deathY=bot.y;
+      }
+    }
+  }
+  function update(dt){
+    elapsed+=dt;timeRemaining=Math.max(0,timeRemaining-dt);updateTimerText();
+    if(timeRemaining<=0){mode==="trial"?finishTrial():timeExpired();return;}
+    if(gameState==="respawning"){
+      respawnRemaining=Math.max(0,respawnRemaining-dt);
+      const msg=$("respawnMessage");if(msg)msg.textContent=`The 2-minute timer is still running. Restarting in ${respawnRemaining.toFixed(1)} seconds…`;
+      if(respawnRemaining<=0){gameState="running";crashed=false;ship.y=H/2;ship.vy=0;obstacles=[];lastSpawn=elapsed;$("overlay").classList.add("hidden");$("statusText").textContent="RACING";}
+      return;
+    }
+    const courseProgress=mode==="levels"?clamp(distance/Math.max(1,targetDistance),0,1):mode==="trial"?clamp(distance/3200,0,1):clamp(distance/targetDistance,0,1);
+    const difficulty=mode==="levels"?level:1;
+    const speed=mode==="levels"?34+Math.min(28,difficulty*1.5)+courseProgress*12:mode==="trial"?36+courseProgress*20:34+courseProgress*19;
+    // Bots advance independently, so they keep racing while the player is on a crash screen.
+    advanceBots(dt, true);
+    distance=mode==="trial"?distance+speed*dt:Math.min(targetDistance,distance+speed*dt);
+    if(mode!=="trial"&&distance>=targetDistance-150&&!portal)portal={x:W+30,y:H/2,spin:0};
+    if(portal){portal.x-=speed*3.25*dt;portal.spin+=dt*2.5;if(portal.x<ship.x+22){if(mode==="levels")finishLevel();else finishRace();return;}}
+    $("distanceText").textContent=Math.floor(distance)+" m";
+    $("progressFill").style.width=(progressRatio()*100)+"%";
+    // Smooth flight: accelerate toward a capped climb/dive speed instead of
+    // snapping to a large velocity on the first frame of input.
+    if (flightDirection < 0) {
+      ship.vy = Math.max(-320, ship.vy - 1500 * dt);
+    } else if (flightDirection > 0) {
+      ship.vy = Math.min(320, ship.vy + 1500 * dt);
+    } else {
+      // Gravity eases the ship out of a climb after the control is released.
+      ship.vy = Math.min(260, ship.vy + 520 * dt);
+    }
+    ship.y += ship.vy * dt;
+    if(ship.y<28 || ship.y>H-28){ crash("You hit the tunnel edge! Back to the start."); return; }
+    const spawnEvery=mode==="levels"?Math.max(.42,1.45-level*.07-courseProgress*.72):mode==="trial"?Math.max(.48,1.3-courseProgress*.68):Math.max(.45,1.28-courseProgress*.78);
+    if(elapsed-lastSpawn>spawnEvery){
+      lastSpawn=elapsed;const gapY=rand(125,H-125);
+      const gap=mode==="levels"?Math.max(78,220-level*9-courseProgress*65):mode==="trial"?Math.max(88,rand(235,260)-courseProgress*125):Math.max(82,rand(230,255)-courseProgress*135);
+      const type=Math.random();obstacles.push({x:W+40,w:type<.65?46:64,gapY,gap,type:type<.65?"gate":"gear",phase:rand(0,6.28),passed:false});
+    }
+    for(const o of obstacles){
+      o.x-=speed*3.25*dt; o.phase+=dt*3;
+      if(!o.passed && o.x+o.w<ship.x){o.passed=true;score++;}
+      if(ship.x+ship.r>o.x && ship.x-ship.r<o.x+o.w){
+        const top=o.gapY-o.gap/2, bottom=o.gapY+o.gap/2;
+        if(ship.y-ship.r+5<top || ship.y+ship.r-5>bottom){crash("Obstacle hit! You lost a life. Continue from here.");return;}
+        if(o.type==="gear" && Math.abs(ship.y-o.gapY)<14 && Math.abs(ship.x-(o.x+o.w/2))<18){crash("Gear collision! You lost a life. Continue from here.");return;}
+      }
+    }
+    obstacles=obstacles.filter(o=>o.x+o.w>-20);
+    for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;if(p.life<=0)particles.splice(i,1);}
+    /* Finish only when the player reaches the visible portal. */
+  }
+  function crash(message){
+    holding=false;flightDirection=0;crashed=true;
+    if(mode==="trial"){
+      gameState="respawning";respawnRemaining=2;obstacles=[];particles=[];ship.y=H/2;ship.vy=0;lastSpawn=elapsed;
+      $("statusText").textContent="RESPAWN";$("gameMessage").textContent="No coins or hearts are deducted for crashing. Respawning in 2 seconds; the timer keeps running.";
+      $("overlay").classList.remove("hidden");$("overlay").innerHTML='<div class="overlay-card"><p class="eyebrow">TIME TRIAL · CRASH</p><h2>Respawning…</h2><p id="respawnMessage">The 2-minute timer is still running. Restarting in 2.0 seconds…</p></div>';
+      return;
+    }
+    // A crash does not spend a heart by itself. The player spends one only
+    // when choosing CONTINUE; restarting from the beginning is always free.
+    if(mode==="levels" && lives<=0){level=1;unlockedLevel=1;localStorage.setItem("neonWaveUnlockedLevel","1");if(isAuthenticated){fetch("/api/auth/reset-campaign",{method:"POST",credentials:"same-origin"}).catch(()=>{});}saveAccountProgress();}
+    updateLives(); gameState="crashed";$("statusText").textContent="CRASH";$("gameMessage").textContent=message;
+    $("overlay").classList.remove("hidden");const canContinue=lives>0;
+    $("overlay").innerHTML=`<div class="overlay-card"><p class="eyebrow">${canContinue?"CRASHED":"RACE OVER"}</p><h2>${canContinue?`${lives} ${lives===1?"LIFE":"LIVES"} AVAILABLE`:"Out of lives!"}</h2><p>${escapeHtml(message)} ${canContinue?"Continue spends 1 heart and resumes this run. Restart begins again without spending a heart.":"You have no lives remaining. Continue is disabled; restart begins again without spending a heart."}</p><button id="againBtn" class="primary" ${canContinue?"":"disabled"}>↻ CONTINUE · USE 1 HEART</button><button id="restartFromCrash" class="secondary">RESTART FROM START · FREE</button><button id="menuFromCrash" class="secondary">MAIN MENU</button></div>`;
+    const again=$("againBtn");if(again)again.addEventListener("click",()=>{
+      if(lives<=0)return;
+      lives--; updateLives();
+      holding=false;flightDirection=0;paused=false;gameState="ready";crashed=false;
+      ship={x:170,y:H/2,vy:0,r:13};
+      // Preserve the run and upcoming course; only clear hazards immediately around the crashed ship.
+      obstacles=obstacles.filter(o => (o.x+o.w < ship.x-8) || (o.x > ship.x+85));
+      particles=[];lastSpawn=elapsed;lastTime=0;
+      $("distanceText").textContent=Math.floor(distance)+" m";$("progressFill").style.width=(progressRatio()*100)+"%";
+      $("overlay").classList.remove("hidden");$("overlay").innerHTML=`<div class="overlay-card"><p class="eyebrow">CONTINUE RUN</p><h2>${Math.floor(distance)} m</h2><p>Continuing from your current run. Your level, score, distance and remaining timer are preserved.</p><button id="beginBtn" class="primary">CONTINUE</button></div>`;
+      $("beginBtn").addEventListener("click",beginRace);draw();
+    });
+    const restart=$("restartFromCrash"); if(restart)restart.addEventListener("click",()=>{cancelAnimationFrame(raf);raf=0;resetGame();beginRace();});
+    $("menuFromCrash").addEventListener("click",()=>{returnToMenu();});
+    cancelAnimationFrame(raf); raf=0; draw();
+    if(mode === "race") { lastTime=performance.now(); raf=requestAnimationFrame(loop); }
+  }
+  function timeExpired(){
+    gameState="finished";flightDirection=0;holding=false;
+    if(mode!=="trial" && (!netRoom || netRoom.readyState!==WebSocket.OPEN)) settleSoloGems(false);
+    holding=false;portal={x:ship.x+68,y:ship.y,spin:0};$("statusText").textContent="TIME UP";$("overlay").classList.remove("hidden");
+    const heading=mode==="levels"?"LEVEL TIME UP":"RACE TIME UP";
+    $("overlay").innerHTML=`<div class="overlay-card"><p class="eyebrow">5-MINUTE LIMIT</p><h2>${heading}</h2><p>You reached ${Math.floor(distance)} m before time ran out. Use your remaining lives to try again.</p><button id="retryTimedOut" class="primary">TRY AGAIN</button><button id="menuTimedOut" class="secondary">MAIN MENU</button></div>`;
+    $("retryTimedOut").addEventListener("click",()=>{resetGame();beginRace();});$("menuTimedOut").addEventListener("click",()=>returnToMenu());cancelAnimationFrame(raf);raf=0;draw();
+  }
+  function finishTrial(){
+    gameState="finished";flightDirection=0;holding=false;
+    holding=false;timeRemaining=0;updateTimerText();portal={x:ship.x+68,y:ship.y,spin:0};
+    const finalDistance=Math.floor(distance), previousBest=bestTrialDistance;
+    const trialCoins=Math.floor(finalDistance/190); settleSoloGems(true);
+    const newRecord=finalDistance>previousBest;
+    if(newRecord){bestTrialDistance=finalDistance;localStorage.setItem("neonWaveBestTrial",String(bestTrialDistance));}
+    updateBestTrialDisplay();saveAccountProgress();
+    $("statusText").textContent="TIME UP";$("gameMessage").textContent=newRecord?"NEW TIME TRIAL RECORD!":"Time Trial complete.";$("overlay").classList.remove("hidden");
+    $("overlay").innerHTML=`<div class="overlay-card"><p class="eyebrow">${newRecord?"🏆 NEW RECORD!":"TIME TRIAL COMPLETE"}</p><h2>${finalDistance} m</h2><p>You earned <b>${trialCoins} coins</b> (distance ÷ 190). You covered <b>${finalDistance} metres</b> in 2 minutes and passed ${score} obstacles. ${newRecord?`New personal best! Previous best: ${previousBest} m.`:`Your best record is ${bestTrialDistance} m.`} Crashes cost no coins or hearts; each crash used 2 seconds of the timer.</p><button id="trialAgainBtn" class="primary">TRY AGAIN</button><button id="trialMenuBtn" class="secondary">MAIN MENU</button></div>`;
+    $("trialAgainBtn").addEventListener("click",()=>{mode="trial";resetGame();beginRace();});$("trialMenuBtn").addEventListener("click",()=>returnToMenu());cancelAnimationFrame(raf);raf=0;draw();
+  }
+  async function awardCompletedLevel(levelNumber){
+    const id=isAuthenticated?neonClientId:guestClientId;
+    try{const r=await fetch("/api/gems/level-complete",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({clientId:id,level:levelNumber})});const data=await r.json();if(r.ok&&Number.isFinite(Number(data.coins))){updateGemHud(data.coins);return data;}}
+    catch(_){}
+    const key="neonWaveLevelReward_"+levelNumber;
+    if(!localStorage.getItem(key)){coins+=20;localStorage.setItem(key,"1");updateCoins();}
+    return {reward:20};
+  }
+  function finishLevel(){
+    gameState="finished";
+    awardCompletedLevel(level); $("statusText").textContent="LEVEL CLEAR"; $("gameMessage").textContent=`You cleared level ${level}!`;
+    unlockedLevel = Math.max(unlockedLevel, level + 1);
+    localStorage.setItem("neonWaveUnlockedLevel", String(unlockedLevel));saveAccountProgress();
+    $("overlay").classList.remove("hidden");
+    $("overlay").innerHTML = `<div class="overlay-card"><p class="eyebrow">LEVEL ${level} COMPLETE</p><h2>LEVEL CLEAR!</h2><p>You earned 20 coins for completing this level. Each level rewards coins only once! You finished the ${targetDistance} m level and passed ${score} obstacles. Level ${level+1} is unlocked.</p><button id="nextLevelBtn" class="primary">NEXT LEVEL ${level+1} →</button><button id="levelsAgainBtn" class="secondary">LEVEL SELECT</button><button id="menuFromLevel" class="secondary">MAIN MENU</button></div>`;
+    const next = $("nextLevelBtn"); if(next) next.addEventListener("click",()=>startLevel(level+1));
+    $("levelsAgainBtn").addEventListener("click",()=>{show(gamePanel);showLevelSelect();});
+    $("menuFromLevel").addEventListener("click",()=>returnToMenu());
+    cancelAnimationFrame(raf); draw();
+  }
+  function finishRace(){
+    gameState="finished";
+    if(!netRoom || netRoom.readyState!==WebSocket.OPEN) settleSoloGems(true);$("statusText").textContent="FINISH";$("gameMessage").textContent="You finished the 5000 m course through the portal!";$("overlay").classList.remove("hidden");
+    $("overlay").innerHTML='<div class="overlay-card"><p class="eyebrow">FINISH LINE CROSSED</p><h2>YOU DID IT!</h2><p>5000 / 5000 metres complete. Practice score: '+score+' obstacles passed. The finish portal is behind you.</p><button id="againBtn" class="primary">RACE AGAIN</button><button id="menuFromFinish" class="secondary">MAIN MENU</button></div>';
+    $("againBtn").addEventListener("click",()=>{mode="race";resetGame();beginRace();});$("menuFromFinish").addEventListener("click",()=>returnToMenu());cancelAnimationFrame(raf);raf=0;draw();
+  }
+  function broadcastOwnState(now){
+    if(!netRoom || netRoom.readyState!==WebSocket.OPEN || now-lastStateSend<100) return;
+    lastStateSend=now;
+    sendServerMessage({type:"state",state:{name:playerName,y:clamp(ship.y/H,0.04,0.96),distance:Math.floor(distance),mode,gameState,alive:!(["crashed","out-of-lives","finished"].includes(gameState))}});
+  }
+  function drawRemotePlayers(){
+    const now=Date.now(); let lane=0;
+    for(const [id,p] of remotePlayers){
+      if(now-(p.receivedAt||0)>8000) continue;
+      const progress=Number(p.distance)||0;
+      const x=clamp(ship.x+(progress-distance)*0.08+(lane%2===0?32:-32),58,W-58);
+      const y=clamp((Number(p.y)||0.5)*H,30,H-30);
+      const palette=colors[(lane+1)%colors.length];
+      ctx.save();ctx.globalAlpha=p.alive===false?.45:.9;ctx.translate(x,y);ctx.shadowBlur=14;ctx.shadowColor=palette;ctx.fillStyle=palette;ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(16,0);ctx.lineTo(-11,-7);ctx.lineTo(-7,0);ctx.lineTo(-11,7);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+      ctx.fillStyle=palette;ctx.font="bold 10px Inter";ctx.textAlign="center";ctx.fillText(String(p.name||"PILOT").slice(0,16),x,y-15);ctx.fillStyle="#c5cdeb";ctx.font="9px Inter";ctx.fillText(`${progress} m`,x,y+21);ctx.textAlign="left";
+      lane++;
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#101637");bg.addColorStop(1,"#050816");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    // Moving star field
+    for(let i=0;i<75;i++){
+      const x=((i*137 + elapsed*-(12+(i%4)*9))%(W+20)+W+20)%(W+20);
+      const y=(i*71)%H;ctx.fillStyle=i%5===0?"#ff4fbd88":"#6cf7ff77";ctx.fillRect(x,y,i%7===0?3:1.5,1.5);
+    }
+    // tunnel rails
+    ctx.save();ctx.shadowBlur=14;ctx.shadowColor="#5df7ff";ctx.strokeStyle="#3be5ff99";ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(0,18);ctx.lineTo(W,18);ctx.moveTo(0,H-18);ctx.lineTo(W,H-18);ctx.stroke();ctx.restore();
+    // centre guide dashes
+    ctx.strokeStyle="#29375c";ctx.setLineDash([12,18]);ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();ctx.setLineDash([]);
+    // distance markers
+    ctx.fillStyle="#7e8db5";ctx.font="12px Inter";ctx.fillText("START",20,42);ctx.fillText(mode === "levels" ? `LEVEL ${level} · ${targetDistance} M` : mode === "trial" ? "TIME TRIAL" : "5000 M",W-(mode === "levels"?140:mode === "trial"?100:70),42);
+    for(const o of obstacles){
+      const top=o.gapY-o.gap/2,bottom=o.gapY+o.gap/2;
+      ctx.save();ctx.shadowBlur=16;ctx.shadowColor=o.type==="gear"?"#ff4fbd":"#5df7ff";
+      ctx.fillStyle=o.type==="gear"?"#a52b86":"#123b59";ctx.strokeStyle=o.type==="gear"?"#ff4fbd":"#5df7ff";ctx.lineWidth=3;
+      ctx.fillRect(o.x,18,o.w,top-18);ctx.strokeRect(o.x,18,o.w,top-18);
+      ctx.fillRect(o.x,bottom,o.w,H-18-bottom);ctx.strokeRect(o.x,bottom,o.w,H-18-bottom);
+      if(o.type==="gear"){
+        const gx=o.x+o.w/2,gy=o.gapY;ctx.translate(gx,gy);ctx.rotate(o.phase);
+        ctx.strokeStyle="#ff8bd5";ctx.lineWidth=5;ctx.beginPath();
+        for(let k=0;k<8;k++){const a=k*Math.PI/4;ctx.moveTo(Math.cos(a)*10,Math.sin(a)*10);ctx.lineTo(Math.cos(a)*26,Math.sin(a)*26);}
+        ctx.stroke();ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.stroke();ctx.fillStyle="#ff4fbd";ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fill();
+      }
+      ctx.restore();
+    }
+    // Finish portal appears at the end of every level and race.
+    if (portal) {
+      ctx.save(); ctx.translate(portal.x, portal.y); ctx.rotate(portal.spin);
+      ctx.shadowBlur=30; ctx.shadowColor="#5df7ff"; ctx.strokeStyle="#5df7ff"; ctx.lineWidth=8;
+      ctx.beginPath(); ctx.ellipse(0,0,34,72,0,0,Math.PI*2); ctx.stroke();
+      ctx.strokeStyle="#ff4fbd"; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(0,0,23,58,0,0,Math.PI*2); ctx.stroke();
+      ctx.restore(); ctx.fillStyle="#ffffff"; ctx.font="bold 14px Inter"; ctx.textAlign="center"; ctx.fillText("FINISH PORTAL",portal.x,H/2+100); ctx.textAlign="left";
+    }
+    // Race rivals are visual AI bots in 5000m mode.
+    if (mode === "race") bots.forEach((bot,i)=>{
+      const bx=70+(bot.progress/5000)*(W-180), by=bot.y+Math.sin(elapsed*1.8+i*2)*26;
+      if (bot.alive) {
+        ctx.save();ctx.translate(bx,by);ctx.shadowBlur=14;ctx.shadowColor=bot.color;ctx.fillStyle=bot.color;ctx.beginPath();ctx.moveTo(15,0);ctx.lineTo(-10,-7);ctx.lineTo(-6,0);ctx.lineTo(-10,7);ctx.closePath();ctx.fill();ctx.restore();
+        ctx.fillStyle=bot.color;ctx.font="10px Inter";ctx.fillText(bot.name,bx-17,by-16);
+      } else {
+        ctx.save();ctx.globalAlpha=.75;ctx.strokeStyle="#ff5a6b";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(bx-8,by-8);ctx.lineTo(bx+8,by+8);ctx.moveTo(bx+8,by-8);ctx.lineTo(bx-8,by+8);ctx.stroke();ctx.restore();
+        ctx.fillStyle="#ff7b8a";ctx.font="10px Inter";ctx.fillText(bot.name+" OUT",bx-23,by-16);
+      }
+    });
+    // ship glow and triangular body
+    ctx.save();ctx.translate(ship.x,ship.y);ctx.rotate(clamp(ship.vy/500,-.5,.5));ctx.shadowBlur=22;ctx.shadowColor="#5df7ff";
+    ctx.fillStyle="#5df7ff";ctx.strokeStyle="#ffffff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(19,0);ctx.lineTo(-13,-10);ctx.lineTo(-8,0);ctx.lineTo(-13,10);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle="#ff4fbd";ctx.beginPath();ctx.arc(-3,0,3,0,Math.PI*2);ctx.fill();ctx.restore();
+    drawRemotePlayers();
+    // Bottom progress trail shows time elapsed in Time Trial, course distance otherwise.
+    ctx.fillStyle="#151e3d";ctx.fillRect(0,H-8,W,8);ctx.fillStyle="#ff4fbd";ctx.fillRect(0,H-8,W*progressRatio(),8);
+  }
+  function setFlightDirection(direction){
+    if(gameState!=="running"||paused){flightDirection=0;holding=false;return;}
+    flightDirection=direction;
+    holding=direction!==0;
+    // Do not change ship.vy here. update(dt) ramps velocity smoothly.
+  }
+  function bindFlightButton(id,direction){
+    const button=$(id);
+    const start=e=>{e.preventDefault();e.stopPropagation();try{button.setPointerCapture?.(e.pointerId);}catch(_){}setFlightDirection(direction);};
+    const stop=e=>{if(e){e.preventDefault();e.stopPropagation();}setFlightDirection(0);};
+    button.addEventListener("pointerdown",start);
+    ["pointerup","pointercancel","lostpointercapture"].forEach(type=>button.addEventListener(type,stop));
+    button.addEventListener("contextmenu",e=>e.preventDefault());
+  }
+  function boostUp(){setFlightDirection(-1);}
+  updateLives(); updateCoins(); updateTimerText(); refreshRedeemState(); updateBestTrialDisplay();
+  $("serverUrl").value=serverBaseUrl;
+  const savedName=localStorage.getItem("neonWavePlayerName"); if(savedName){playerName=savedName;$("playerName").value=savedName;}
+  $("playerName").addEventListener("change",()=>{playerName=($("playerName").value.trim()||"Pilot").slice(0,16);localStorage.setItem("neonWavePlayerName",playerName);});
+  $("saveServerBtn").addEventListener("click",saveRenderServer);
+  $("serverUrl").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();saveRenderServer();}});
+  if(serverBaseUrl) $("serverStatus").textContent="Saved Render server: "+serverBaseUrl;
+  $("redeemBtn").addEventListener("click",redeemCode);
+  $("redeemCode").addEventListener("keydown",e=>{if(e.key==="Enter")redeemCode();});
+  $("levelsBtn").addEventListener("click",()=>{playerName=($("playerName").value.trim()||"Pilot").slice(0,16);localStorage.setItem("neon_wave_name",playerName);mode="levels"; show(gamePanel); showLevelSelect(); resetGame(); showLevelSelect();});
+  $("raceBtn").addEventListener("click",()=>{playerName=($("playerName").value.trim()||"Pilot").slice(0,16);localStorage.setItem("neon_wave_name",playerName);mode="race"; startGame(true);});
+  $("timeTrialBtn").addEventListener("click",()=>{playerName=($("playerName").value.trim()||"Pilot").slice(0,16);localStorage.setItem("neon_wave_name",playerName);mode="trial"; show(gamePanel); resetGame();});
+  $("createBtn").addEventListener("click",()=>{roomVisibility="public";roomMode="race";enterLobby(randomCode(),true);});
+  $("privateCreateBtn").addEventListener("click",()=>{roomVisibility="private";roomMode="race";enterLobby(randomCode(),true);});
+  $("oneVsOneBtn").addEventListener("click",()=>{roomMode="1v1";const priv=confirm("Make this 1v1 race private? OK = Private, Cancel = Public");roomVisibility=priv?"private":"public";enterLobby(randomCode(),true);});
+  $("buy3Btn").addEventListener("click",()=>buyLifePack(3));
+  $("buy5Btn").addEventListener("click",()=>buyLifePack(5));
+  $("joinBtn").addEventListener("click",()=>{
+    const code=$("roomInput").value.trim().toUpperCase().replace(/\s+/g,"");
+    if(!code){$("roomInput").focus();$("roomInput").placeholder="ENTER A CODE";return;}
+    enterLobby(code,false);
+  });
+  $("backBtn").addEventListener("click",async()=>{await disconnectRoom();show(home);});
+  $("leaveRoomBtn").addEventListener("click",async()=>{await disconnectRoom();show(home);});
+  function startRoomMatch(){
+    if(roomPlayers.size<(roomMode==="1v1"?2:3)){$("lobbyStatus").textContent=roomMode==="1v1"?"Your opponent must join first.":"At least 3 connected players are needed for a manual start.";return;}
+    if(!sendRoomEvent){$("lobbyStatus").textContent="Room connection is unavailable.";return;}
+    sendRoomEvent({type:"start",mode:roomMode,visibility:roomVisibility}); startGame(false);
+  }
+  $("startManualBtn")?.addEventListener("click",startRoomMatch);
+  $("startLobbyBtn").addEventListener("click",()=>{
+    if(lobbyStartRole==="guest"){
+      if(localReadyForRoom)return;
+      if(!netRoom || !sendRoomEvent){$("lobbyStatus").textContent="Room connection is unavailable. Rejoin after the network reconnects.";return;}
+      localReadyForRoom=true;sendRoomEvent({type:"ready",name:playerName});
+      $("startLobbyBtn").disabled=true;$("startLobbyBtn").textContent="✓ READY · WAITING";
+      $("lobbyStatus").textContent=`You're ready · waiting for race start`;
+      return;
+    }
+    if(lobbyStartRole==="host")return;
+    if(roomPlayers.size<(roomMode==="1v1"?2:3)){$("lobbyStatus").textContent=roomMode==="1v1"?"Your opponent must join first.":"Need at least 3 players to start manually.";return;}
+    if(!netRoom || !sendRoomEvent){$("lobbyStatus").textContent="Room connection is unavailable. Rejoin after the network reconnects.";return;}
+    lobbyStartRole="host";localReadyForRoom=true;lobbyStartDeadline=Date.now()+15000;
+    $("startLobbyBtn").disabled=true;$("startLobbyBtn").textContent="STARTING IN 15s…";
+    if(sendRoomEvent)sendRoomEvent({type:"start-request",deadline:lobbyStartDeadline,name:playerName});
+    const tick=()=>{
+      const left=Math.max(0,Math.ceil((lobbyStartDeadline-Date.now())/1000));
+      $("lobbyStatus").textContent=left>0?`Race starts in ${left}s · late players will be removed`:`Starting race…`;
+      $("startLobbyBtn").textContent=left>0?`STARTING IN ${left}s…`:"STARTING…";
+      if(left<=0){clearLobbyCountdown();if(sendRoomEvent)sendRoomEvent({type:"start"});startGame(false);}
+    };
+    tick();lobbyTimerHandle=setInterval(tick,200);
+  });
+  $("copyCodeBtn").addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(currentRoom);$("copyCodeBtn").textContent="COPIED!";}
+    catch(e){$("copyCodeBtn").textContent=currentRoom;}
+    setTimeout(()=>$("copyCodeBtn").textContent="COPY",1200);
+  });
+  $("beginBtn").addEventListener("click",beginRace);
+  $("pauseBtn").addEventListener("click",(e)=>{
+    e.preventDefault();e.stopPropagation();
+    if(gameState!=="running")return;
+    paused=!paused;
+    flightDirection=0;holding=false;
+    $("pauseBtn").textContent=paused?"▶ RESUME":"Ⅱ PAUSE";
+    $("statusText").textContent=paused?"PAUSED":"RACING";
+    if(paused){cancelAnimationFrame(raf);raf=0;}
+    else{lastTime=performance.now();raf=requestAnimationFrame(loop);}
+  });
+  $("retryBtn").addEventListener("click",(e)=>{e.preventDefault();e.stopPropagation();flightDirection=0;holding=false;paused=false;resetGame();beginRace();});
+  $("menuBtn").addEventListener("click",(e)=>{e.preventDefault();e.stopPropagation();cancelAnimationFrame(raf);raf=0;flightDirection=0;holding=false;paused=false;gameState="ready";show(home);});
+  bindFlightButton("riseBtn",-1);
+  bindFlightButton("fallBtn",1);
+  canvas.addEventListener("pointerdown",e=>{
+    if(e.button!==undefined && e.button!==0)return;
+    e.preventDefault();
+    try{canvas.setPointerCapture?.(e.pointerId);}catch(_){}
+    boostUp();
+  });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>canvas.addEventListener(ev,()=>setFlightDirection(0)));
+  window.addEventListener("pointerup",()=>setFlightDirection(0));
+  window.addEventListener("pointercancel",()=>setFlightDirection(0));
+  window.addEventListener("blur",()=>setFlightDirection(0));
+  window.addEventListener("keydown",e=>{
+    const active=document.activeElement;
+    const tag=active?.tagName;
+    if(tag==="INPUT"||tag==="TEXTAREA"||active?.isContentEditable)return;
+    if(e.code==="Space"||e.code==="ArrowUp"){
+      if(gameState==="running"&&!paused){e.preventDefault();setFlightDirection(-1);}
+    }else if(e.code==="ArrowDown"){
+      if(gameState==="running"&&!paused){e.preventDefault();setFlightDirection(1);}
+    }
+    if(e.code==="Escape"&&gameState==="running")$("pauseBtn")?.click();
+  });
+  window.addEventListener("keyup",e=>{
+    if(["Space","ArrowUp","ArrowDown"].includes(e.code))setFlightDirection(0);
+  });
+  draw();
+  async function authRequest(path,body){const r=await fetch(path,{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:JSON.stringify(body)});const data=await r.json().catch(()=>({error:"Server response was invalid."}));if(!r.ok)throw new Error(data.error||"Request failed.");return data;}
+  function authMessage(text){$("authMessage").textContent=text||"";}
+  let authCodeDeadline=0, authCodeTimerHandle=0;
+  function stopAuthCodeTimer(){if(authCodeTimerHandle){clearInterval(authCodeTimerHandle);authCodeTimerHandle=0;}}
+  function startAuthCodeTimer(seconds=300){stopAuthCodeTimer();authCodeDeadline=Date.now()+seconds*1000;const tick=()=>{const left=Math.max(0,Math.ceil((authCodeDeadline-Date.now())/1000));const node=$("authCodeTimer");if(node)node.textContent=left>0?`Code expires in ${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}.`:"Code expired. Request a new code.";if(left<=0)stopAuthCodeTimer();};tick();authCodeTimerHandle=setInterval(tick,250);}
+  function authStep(which){["emailStartStep","emailCodeStep","registerStep","loginStep"].forEach(id=>$(id).classList.toggle("auth-hidden",id!==which));if(which!=="emailCodeStep")stopAuthCodeTimer();}
+  $("guestAuthBtn")?.addEventListener("click",continueAsGuest);
+  $("switchAccountBtn")?.addEventListener("click",()=>{$("authGate").classList.remove("auth-hidden");authStep("emailStartStep");authMessage("Choose Google, Microsoft, or email to sign in. Your guest progress stays on this device.");});
+  $("googleAuthBtn").addEventListener("click",()=>{location.href="/api/auth/google/start";});
+  $("microsoftAuthBtn").addEventListener("click",()=>{location.href="/api/auth/microsoft/start";});
+  $("sendCodeBtn").addEventListener("click",async()=>{try{const email=$("authEmail").value.trim();const data=await authRequest("/api/auth/email/request-code",{email});authStep("emailCodeStep");startAuthCodeTimer(data.expiresInSeconds||300);authMessage(data.message);}catch(e){authMessage(e.message);if(e.message.includes("already exists")){$("authLoginEmail").value=$("authEmail").value.trim();authStep("loginStep");}}});
+  $("verifyCodeBtn").addEventListener("click",async()=>{try{const email=$("authEmail").value.trim();const data=await authRequest("/api/auth/email/verify-code",{email,code:$("authCode").value.trim()});stopAuthCodeTimer();emailVerificationToken=data.verificationToken;authStep("registerStep");authMessage(data.message);}catch(e){authMessage(e.message);}});
+  $("resendCodeBtn").addEventListener("click",async()=>{try{const data=await authRequest("/api/auth/email/request-code",{email:$("authEmail").value.trim()});$("authCode").value="";startAuthCodeTimer(data.expiresInSeconds||300);authMessage(data.message);}catch(e){authMessage(e.message);}});
+  $("createAccountBtn").addEventListener("click",async()=>{try{const data=await authRequest("/api/auth/register",{email:$("authEmail").value.trim(),verificationToken:emailVerificationToken,name:$("authNewName").value.trim(),password:$("authNewPassword").value});if(!data.user)throw new Error("Account was created but the server did not return a profile. Please sign in.");applyAccountProfile(data);authMessage("Account created successfully.");}catch(e){authMessage(e.message);}});
+  $("showLoginBtn").addEventListener("click",()=>{$("authLoginEmail").value=$("authEmail").value.trim();authStep("loginStep");authMessage("Enter your email and password.");});
+  $("backToRegisterBtn").addEventListener("click",()=>{authStep("emailStartStep");authMessage("Enter your email to receive a new verification code.");});
+  $("emailLoginBtn").addEventListener("click",async()=>{try{const data=await authRequest("/api/auth/login",{email:$("authLoginEmail").value.trim(),password:$("authLoginPassword").value});if(!data.user)throw new Error("Sign-in succeeded but no account profile was returned. Please reload and try again.");applyAccountProfile(data);authMessage("Signed in successfully.");}catch(e){authMessage(e.message);}});
+  $("repairStreakBtn").addEventListener("click",async()=>{try{const data=await authRequest("/api/auth/repair-streak",{});updateGemHud(data.coins,data.streak);setRepairAvailable(data.repairAvailable);$("redeemMessage").textContent=data.message;}catch(e){$("redeemMessage").textContent=e.message;}});
+  const authParams=new URLSearchParams(location.search);if(authParams.has("authError"))authMessage(decodeURIComponent(authParams.get("authError")).replaceAll("+"," "));if(authParams.has("auth")){history.replaceState({},"",location.pathname);}
+  const savedSession=localStorage.getItem("neonWaveSignedIn");
+  if(savedSession==="guest"){
+    const guestName=localStorage.getItem("neonWavePlayerName")||localStorage.getItem("neon_wave_name")||"Guest";
+    playerName=guestName.slice(0,16);if($("playerName"))$("playerName").value=playerName;
+    authProvider="guest";isAuthenticated=false;neonClientId=guestClientId;if($("authAccountBadge"))$("authAccountBadge").textContent=`GUEST · ${playerName}`;
+    $("authGate").classList.add("auth-hidden");show(home);updateLives();updateBestTrialDisplay();updateCoins();
+  }else{
+    loadGemProfile();
+  }
+})();
+
+</script>
+</body>
+</html>
